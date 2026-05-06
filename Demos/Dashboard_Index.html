@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Sustainability Course - Dashboard Index</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 40px;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 5px solid #3498db;
+            cursor: pointer;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .dashboard-card.module1 { border-top-color: #e74c3c; }
+        .dashboard-card.module2 { border-top-color: #27ae60; }
+        .dashboard-card.module3 { border-top-color: #f39c12; }
+
+        .dashboard-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .dashboard-desc {
+            color: #7f8c8d;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .dashboard-button:hover {
+            transform: scale(1.05);
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏋️‍♂️ CARVED ROCK FITNESS</h1>
+            <p>IT Sustainability Course - Interactive Dashboard Collection</p>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Module 1: Dashboard -->
+            <div class="dashboard-card module1" onclick="openDashboard('module1')">
+                <div class="dashboard-icon">📊</div>
+                <div class="dashboard-title">Module 1: Sustainability Dashboard</div>
+                <div class="dashboard-desc">
+                    Track energy consumption, carbon footprint, cost savings, and sustainability metrics 
+                    with real-time monitoring and analysis tools.
+                </div>
+                <button class="dashboard-button">Open Dashboard</button>
+            </div>
+
+            <!-- Module 2: Investment Scenarios -->
+            <div class="dashboard-card module2" onclick="openDashboard('module2')">
+                <div class="dashboard-icon">💰</div>
+                <div class="dashboard-title">Module 2: Investment Scenarios</div>
+                <div class="dashboard-desc">
+                    Compare traditional, green sustainable, and hybrid IT infrastructure approaches 
+                    with detailed financial modeling and ROI analysis.
+                </div>
+                <button class="dashboard-button">Open Dashboard</button>
+            </div>
+
+            <!-- Module 3: Architecture Design -->
+            <div class="dashboard-card module3" onclick="openDashboard('module3')">
+                <div class="dashboard-icon">🏗️</div>
+                <div class="dashboard-title">Module 3: Architecture Design</div>
+                <div class="dashboard-desc">
+                    Design sustainable IT architectures using digital whiteboarding tools with 
+                    cloud services, edge computing, and sustainability integration.
+                </div>
+                <button class="dashboard-button">Open Dashboard</button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Carved Rock Fitness IT Sustainability Course | Interactive Learning Dashboards</p>
+        </div>
+    </div>
+
+    <script>
+        function openDashboard(module) {
+            const dashboardUrls = {
+                'module1': 'Module1_Dashboard/CarvedRock_Dashboard.html',
+                'module2': 'Module2_Excel/IT_Investment_Scenarios.html',
+                'module3': 'Module3_Whiteboard/Sustainable_IT_Architecture.html'
+            };
+            
+            if (dashboardUrls[module]) {
+                window.open(dashboardUrls[module], '_blank');
+            }
+        }
+
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate cards on load
+            const cards = document.querySelectorAll('.dashboard-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(30px)';
+                    card.style.transition = 'all 0.6s ease';
+                    
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 200);
+            });
+
+            // Add click effects
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-10px)';
+                    }, 150);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

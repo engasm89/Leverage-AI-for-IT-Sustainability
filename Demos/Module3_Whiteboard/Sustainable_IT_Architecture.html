@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustainable IT Architecture Design - Carved Rock Fitness</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .architecture-canvas {
+            padding: 40px;
+            background: #f8f9fa;
+            min-height: 600px;
+            position: relative;
+        }
+
+        .layer {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .layer-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .component {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .component:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .component::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--component-color);
+        }
+
+        .component-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .component-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .component-desc {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            line-height: 1.4;
+        }
+
+        .component.cloud { --component-color: #87CEEB; }
+        .component.edge { --component-color: #228B22; }
+        .component.infrastructure { --component-color: #696969; }
+        .component.sustainability { --component-color: #32CD32; }
+
+        .connections {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .connection-line {
+            position: absolute;
+            background: #3498db;
+            height: 2px;
+            transform-origin: left center;
+            opacity: 0.6;
+        }
+
+        .metrics-panel {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .metrics-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: scale(1.05);
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .metric-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .architecture-overview {
+            background: #f8f9fa;
+            padding: 30px;
+            margin: 30px;
+            border-radius: 15px;
+        }
+
+        .overview-title {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .overview-text {
+            color: #7f8c8d;
+            line-height: 1.6;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .components-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .architecture-canvas {
+                padding: 20px;
+            }
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏗️ SUSTAINABLE IT ARCHITECTURE DESIGN</h1>
+            <p>Digital Whiteboard for Sustainable IT System Blueprints</p>
+        </div>
+
+        <!-- Architecture Canvas -->
+        <div class="architecture-canvas">
+            <!-- Cloud Services Layer -->
+            <div class="layer">
+                <div class="layer-title">☁️ Cloud Services Layer (Foundation)</div>
+                <div class="components-grid">
+                    <div class="component cloud" data-component="aws">
+                        <div class="component-icon">☁️</div>
+                        <div class="component-name">AWS</div>
+                        <div class="component-desc">Green regions, carbon-neutral services, auto-scaling</div>
+                    </div>
+                    <div class="component cloud" data-component="azure">
+                        <div class="component-icon">☁️</div>
+                        <div class="component-name">Azure</div>
+                        <div class="component-desc">Sustainable data centers, renewable energy</div>
+                    </div>
+                    <div class="component cloud" data-component="gcp">
+                        <div class="component-icon">☁️</div>
+                        <div class="component-name">Google Cloud</div>
+                        <div class="component-desc">Carbon-free operations, green regions</div>
+                    </div>
+                    <div class="component cloud" data-component="load-balancer">
+                        <div class="component-icon">⚖️</div>
+                        <div class="component-name">Load Balancer</div>
+                        <div class="component-desc">Traffic distribution, energy optimization</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edge Computing Layer -->
+            <div class="layer">
+                <div class="layer-title">📡 Edge Computing Layer (Local Processing)</div>
+                <div class="components-grid">
+                    <div class="component edge" data-component="edge-nodes">
+                        <div class="component-icon">📡</div>
+                        <div class="component-name">Edge Nodes</div>
+                        <div class="component-desc">Local processing centers with smart power management</div>
+                    </div>
+                    <div class="component edge" data-component="iot-sensors">
+                        <div class="component-icon">🔍</div>
+                        <div class="component-name">IoT Sensors</div>
+                        <div class="component-desc">Low-energy protocols, efficient data collection</div>
+                    </div>
+                    <div class="component edge" data-component="gateways">
+                        <div class="component-icon">🚪</div>
+                        <div class="component-name">Gateways</div>
+                        <div class="component-desc">Data routing, aggregation, energy optimization</div>
+                    </div>
+                    <div class="component edge" data-component="smart-power">
+                        <div class="component-icon">⚡</div>
+                        <div class="component-name">Smart Power Mgmt</div>
+                        <div class="component-desc">40% energy reduction through local processing</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Infrastructure Layer -->
+            <div class="layer">
+                <div class="layer-title">🏢 Infrastructure Layer (Physical Foundation)</div>
+                <div class="components-grid">
+                    <div class="component infrastructure" data-component="data-center">
+                        <div class="component-icon">🏢</div>
+                        <div class="component-name">LEED Data Center</div>
+                        <div class="component-desc">Certified sustainable facility with waste heat recovery</div>
+                    </div>
+                    <div class="component infrastructure" data-component="server-racks">
+                        <div class="component-icon">💻</div>
+                        <div class="component-name">Server Racks</div>
+                        <div class="component-desc">Energy-efficient hardware, advanced cooling</div>
+                    </div>
+                    <div class="component infrastructure" data-component="network-switches">
+                        <div class="component-icon">🔌</div>
+                        <div class="component-name">Network Switches</div>
+                        <div class="component-desc">Smart power management, 30% energy reduction</div>
+                    </div>
+                    <div class="component infrastructure" data-component="cooling-systems">
+                        <div class="component-icon">❄️</div>
+                        <div class="component-name">Cooling Systems</div>
+                        <div class="component-desc">Advanced thermal management, waste heat recovery</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sustainability Layer -->
+            <div class="layer">
+                <div class="layer-title">🌱 Sustainability Layer (Integrated Monitoring)</div>
+                <div class="components-grid">
+                    <div class="component sustainability" data-component="solar-panels">
+                        <div class="component-icon">☀️</div>
+                        <div class="component-name">Solar Panels</div>
+                        <div class="component-desc">Renewable energy generation, perimeter installation</div>
+                    </div>
+                    <div class="component sustainability" data-component="wind-turbines">
+                        <div class="component-icon">💨</div>
+                        <div class="component-name">Wind Turbines</div>
+                        <div class="component-desc">Clean power sources, strategic placement</div>
+                    </div>
+                    <div class="component sustainability" data-component="battery-storage">
+                        <div class="component-icon">🔋</div>
+                        <div class="component-name">Battery Storage</div>
+                        <div class="component-desc">Energy backup, load balancing, grid support</div>
+                    </div>
+                    <div class="component sustainability" data-component="efficiency-zones">
+                        <div class="component-icon">📊</div>
+                        <div class="component-name">Efficiency Zones</div>
+                        <div class="component-desc">Real-time monitoring, continuous optimization</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Metrics Panel -->
+        <div class="metrics-panel">
+            <h2 class="metrics-title">📊 Architecture Performance Metrics</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">40%</div>
+                    <div class="metric-label">Energy Reduction</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">60%</div>
+                    <div class="metric-label">Carbon Footprint Reduction</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">80%</div>
+                    <div class="metric-label">Renewable Energy Usage</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">85/100</div>
+                    <div class="metric-label">Sustainability Score</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Architecture Overview -->
+        <div class="architecture-overview">
+            <h3 class="overview-title">🏗️ Architecture Design Principles</h3>
+            <div class="overview-text">
+                This sustainable IT architecture demonstrates how thoughtful design can achieve both environmental and performance goals. 
+                By layering cloud services, edge computing, efficient infrastructure, and integrated sustainability, we've created a blueprint 
+                that reduces energy consumption by 40%, cuts carbon emissions by 60%, and maintains enterprise-grade reliability. 
+                The key is designing with sustainability in mind from the start, not as an afterthought.
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Carved Rock Fitness Sustainable IT Architecture | Digital Whiteboard Design System</p>
+        </div>
+    </div>
+
+    <script>
+        // Add interactive functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click effects to components
+            const components = document.querySelectorAll('.component');
+            components.forEach(component => {
+                component.addEventListener('click', function() {
+                    // Add visual feedback
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-5px)';
+                    }, 150);
+
+                    // Show component details (could be expanded)
+                    const componentName = this.querySelector('.component-name').textContent;
+                    console.log(`Selected component: ${componentName}`);
+                });
+            });
+
+            // Add hover effects for better interactivity
+            components.forEach(component => {
+                component.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 15px 35px rgba(0,0,0,0.15)';
+                });
+                
+                component.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = '0 8px 25px rgba(0,0,0,0.1)';
+                });
+            });
+
+            // Add animation to metrics
+            const metricCards = document.querySelectorAll('.metric-card');
+            metricCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'all 0.6s ease';
+                    
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 200);
+            });
+
+            // Simulate architecture building process
+            const layers = document.querySelectorAll('.layer');
+            layers.forEach((layer, index) => {
+                setTimeout(() => {
+                    layer.style.opacity = '0';
+                    layer.style.transform = 'translateX(-50px)';
+                    layer.style.transition = 'all 0.8s ease';
+                    
+                    setTimeout(() => {
+                        layer.style.opacity = '1';
+                        layer.style.transform = 'translateX(0)';
+                    }, 200);
+                }, index * 500);
+            });
+        });
+
+        // Add some whiteboard-style interactions
+        function addComponent(componentType, name, description) {
+            const layer = document.querySelector(`.layer:has(.component.${componentType})`);
+            if (layer) {
+                const componentsGrid = layer.querySelector('.components-grid');
+                const newComponent = document.createElement('div');
+                newComponent.className = `component ${componentType}`;
+                newComponent.innerHTML = `
+                    <div class="component-icon">🔧</div>
+                    <div class="component-name">${name}</div>
+                    <div class="component-desc">${description}</div>
+                `;
+                componentsGrid.appendChild(newComponent);
+            }
+        }
+
+        // Example: Add a new component (could be triggered by user interaction)
+        // addComponent('cloud', 'New Cloud Service', 'Custom sustainable cloud solution');
+    </script>
+</body>
+</html>

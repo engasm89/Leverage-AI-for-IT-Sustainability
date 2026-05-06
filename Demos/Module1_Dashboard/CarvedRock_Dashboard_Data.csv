@@ -1,0 +1,38 @@
+Worksheet,Category,Item,Value,Unit,Notes
+Data,Energy Consumption,IT Department,45,%,$2,250 monthly
+Data,Energy Consumption,Data Center,30,%,$1,500 monthly
+Data,Energy Consumption,End User Devices,25,%,$1,250 monthly
+Data,Energy Consumption,Total Monthly,5000,$,100% total
+Data,Carbon Footprint,January,2.5,tons CO2,28% above target
+Data,Carbon Footprint,February,2.4,tons CO2,25% above target
+Data,Carbon Footprint,March,2.3,tons CO2,22% above target
+Data,Carbon Footprint,April,2.2,tons CO2,18% above target
+Data,Carbon Footprint,May,2.1,tons CO2,14% above target
+Data,Carbon Footprint,June,2.0,tons CO2,10% above target
+Data,Carbon Footprint,Target,1.8,tons CO2,Goal
+Data,Carbon Footprint,Improvement,20,%,Reduction in 6 months
+Data,Cost Savings,Energy Efficiency,12500,$/month,$75,000 YTD
+Data,Cost Savings,Hardware Optimization,8200,$/month,$49,200 YTD
+Data,Cost Savings,Process Improvements,3000,$/month,$18,000 YTD
+Data,Cost Savings,Total Monthly,23700,$/month,$142,200 YTD
+Data,Sustainability Scorecard,Overall Score,78,/100,Target: 85
+Data,Sustainability Scorecard,Energy Efficiency,82,/100,Target: 90
+Data,Sustainability Scorecard,Waste Reduction,75,/100,Target: 80
+Data,Sustainability Scorecard,Innovation,80,/100,Target: 85
+Data,Sustainability Scorecard,Target Overall,85,/100,Goal
+Design,Color Coding,Red,High Priority,Concern Areas,Energy Consumption
+Design,Color Coding,Green,Positive Progress,Environmental Focus,Carbon Footprint
+Design,Color Coding,Orange,Business Value,Financial Benefits,Cost Savings
+Design,Color Coding,Blue,Neutral,Informational,General Data
+Framework,Three Questions,Question 1,Where's the energy going?,Priority Identification,IT at 45%
+Framework,Three Questions,Question 2,Are you improving?,Trend Analysis,20% reduction
+Framework,Three Questions,Question 3,What's the business impact?,ROI Evaluation,$23,700 monthly
+Interpretation,Energy Analysis,Biggest Opportunity,IT Department,45%,Above industry standard
+Interpretation,Energy Analysis,Industry Standard,IT Department,30-40%,Benchmark
+Interpretation,Energy Analysis,Action Required,Focus efficiency programs,IT Department,Priority target
+Interpretation,Carbon Analysis,Current vs Target,2.0 vs 1.8 tons,10% over,Acceptable
+Interpretation,Carbon Analysis,Trend Analysis,2.5 to 2.0 tons,20% reduction,Excellent progress
+Interpretation,Carbon Analysis,Key Question,Will trend continue?,Year-end target,Strategic planning
+Interpretation,Cost Analysis,ROI Calculation,$23,700 monthly,5.7x return,Exceptional
+Interpretation,Cost Analysis,Biggest Win,Energy Efficiency,$12,500/month,Double down
+Interpretation,Cost Analysis,Executive Communication,Present to CFO,Budget approval,Business case

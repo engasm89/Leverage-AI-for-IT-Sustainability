@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Infrastructure Investment Model - Carved Rock Fitness</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .scenario-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #6c757d;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-button.active {
+            background: white;
+            color: #2c3e50;
+            border-bottom-color: #3498db;
+        }
+
+        .tab-button:hover {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .scenario-overview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .investment-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .investment-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .investment-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .costs-breakdown {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .costs-title {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .cost-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .cost-row:last-child {
+            border-bottom: none;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1rem;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .cost-label {
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+
+        .cost-value {
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .roi-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .roi-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #27ae60;
+            margin-bottom: 10px;
+        }
+
+        .roi-label {
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+
+        .payback-info {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+
+        .comparison-section {
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .comparison-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .comparison-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-top: 4px solid #3498db;
+        }
+
+        .comparison-card.traditional { border-top-color: #e74c3c; }
+        .comparison-card.green { border-top-color: #27ae60; }
+        .comparison-card.hybrid { border-top-color: #f39c12; }
+
+        .scenario-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .metric-row:last-child {
+            border-bottom: none;
+            font-weight: 600;
+            color: #2c3e50;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .metric-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .metric-value {
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .scenario-tabs {
+                flex-direction: column;
+            }
+            
+            .scenario-overview {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏗️ IT INFRASTRUCTURE INVESTMENT MODEL</h1>
+            <p>Financial Analysis of Traditional vs. Sustainable Approaches</p>
+        </div>
+
+        <!-- Scenario Tabs -->
+        <div class="scenario-tabs">
+            <button class="tab-button active" onclick="showTab('traditional')">Traditional</button>
+            <button class="tab-button" onclick="showTab('green')">Green</button>
+            <button class="tab-button" onclick="showTab('hybrid')">Hybrid</button>
+            <button class="tab-button" onclick="showTab('comparison')">Comparison</button>
+        </div>
+
+        <!-- Traditional Scenario -->
+        <div id="traditional" class="tab-content active">
+            <div class="scenario-overview">
+                <div class="investment-card">
+                    <div class="investment-amount">$150,000</div>
+                    <div class="investment-label">Initial Investment</div>
+                </div>
+                <div class="costs-breakdown">
+                    <h3 class="costs-title">Operating Costs Breakdown</h3>
+                    <div class="cost-row">
+                        <span class="cost-label">Year 1 Energy Costs</span>
+                        <span class="cost-value">$102,000</span>
+                    </div>
+                    <div class="cost-row">
+                        <span class="cost-label">Year 1 Maintenance</span>
+                        <span class="cost-value">$24,000</span>
+                    </div>
+                    <div class="cost-row">
+                        <span class="cost-label">Year 1 Total</span>
+                        <span class="cost-value">$126,000</span>
+                    </div>
+                    <div class="cost-row">
+                        <span class="cost-label">Year 2 Total (with inflation)</span>
+                        <span class="cost-value">$129,780</span>
+                    </div>
+                    <div class="cost-row">
+                        <span class="cost-label">2-Year Cumulative Cash Flow</span>
+                        <span class="cost-value">-$405,780</span>
+                    </div>
+                </div>
+            </div>
+                <div class="roi-section">
+                <div class="roi-value">0%</div>
+                <div class="roi-label">Return on Investment</div>
+                <div class="payback-info">
+                    <strong>Payback Period:</strong> No payback period achieved
+                </div>
+            </div>
+        </div>
+
+        <!-- Green Scenario -->
+        <div id="green" class="tab-content">
+            <div class="scenario-overview">
+                <div class="investment-card">
+                    <div class="investment-amount">$220,000</div>
+                    <div class="investment-label">Initial Investment</div>
+                </div>
+                <div class="costs-breakdown">
+                    <h3 class="costs-title">Operating Costs Breakdown</h3>
+                    <div class="cost-row">
+                        <span class="cost-label">Year 1 Energy Costs</span>
+                        <span class="cost-value">$62,400</span>
+                    </div>
+                    <div class="cost-row">
+                        <span class="cost-label">Year 1 Maintenance</span>
+                        <span class="cost-value">$18,000</span>
+                    </div>
+                    <div class="cost-row">
+                        <span class="cost-label">Year 1 Total</span>
+                        <span class="cost-value">$80,400</span>
+                    </div>
+                    <div class="cost-row">
+                        <span class="cost-label">Year 2 Total (with inflation)</span>
+                        <span class="cost-value">$82,812</span>
+                    </div>
+                    <div class="cost-row">
+                        <span class="cost-label">2-Year Cumulative Cash Flow</span>
+                        <span class="cost-value">-$378,812</span>
+                    </div>
+                </div>
+            </div>
+            <div class="roi-section">
+                <div class="roi-value">28%</div>
+                <div class="roi-label">Return on Investment</div>
+                <div class="payback-info">
+                    <strong>Payback Period:</strong> 5.6 years
+                </div>
+            </div>
+        </div>
+
+        <!-- Hybrid Scenario -->
+        <div id="hybrid" class="tab-content">
+            <div class="scenario-overview">
+                <div class="investment-card">
+                    <div class="investment-amount">$185,000</div>
+                    <div class="investment-label">Initial Investment</div>
+                </div>
+                <div class="costs-breakdown">
+                    <h3 class="costs-title">Operating Costs Breakdown</h3>
+                    <div class="cost-row">
+                        <span class="cost-label">Year 1 Energy Costs</span>
+                        <span class="cost-value">$79,200</span>
+                    </div>
+                    <div class="cost-row">
+                        <span class="cost-label">Year 1 Maintenance</span>
+                        <span class="cost-value">$24,000</span>
+                    </div>
+                    <div class="cost-row">
+                        <span class="cost-label">Year 1 Total</span>
+                        <span class="cost-value">$103,200</span>
+                    </div>
+                    <div class="cost-row">
+                        <span class="cost-label">Year 2 Total (with inflation)</span>
+                        <span class="cost-value">$106,296</span>
+                    </div>
+                    <div class="cost-row">
+                        <span class="cost-label">2-Year Cumulative Cash Flow</span>
+                        <span class="cost-value">-$394,504</span>
+                    </div>
+                </div>
+            </div>
+            <div class="roi-section">
+                <div class="roi-value">22%</div>
+                <div class="roi-label">Return on Investment</div>
+                <div class="payback-info">
+                    <strong>Payback Period:</strong> 7.9 years
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Tab -->
+        <div id="comparison" class="tab-content">
+            <h2 class="comparison-title">📊 Investment Scenario Comparison</h2>
+            <div class="comparison-grid">
+                <div class="comparison-card traditional">
+                    <div class="scenario-name">Traditional Approach</div>
+                    <div class="metric-row">
+                        <span class="metric-label">Initial Investment</span>
+                        <span class="metric-value">$150,000</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Year 1 Operating Costs</span>
+                        <span class="metric-value">$126,000</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">2-Year Cumulative Cash Flow</span>
+                        <span class="metric-value">-$405,780</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">ROI</span>
+                        <span class="metric-value">0%</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Payback Period</span>
+                        <span class="metric-value">No payback</span>
+                    </div>
+                </div>
+
+                <div class="comparison-card green">
+                    <div class="scenario-name">Green Sustainable</div>
+                    <div class="metric-row">
+                        <span class="metric-label">Initial Investment</span>
+                        <span class="metric-value">$220,000</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Year 1 Operating Costs</span>
+                        <span class="metric-value">$80,400</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">2-Year Cumulative Cash Flow</span>
+                        <span class="metric-value">-$378,812</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">ROI</span>
+                        <span class="metric-value">28%</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Payback Period</span>
+                        <span class="metric-value">5.6 years</span>
+                    </div>
+                </div>
+
+                <div class="comparison-card hybrid">
+                    <div class="scenario-name">Hybrid Approach</div>
+                    <div class="metric-row">
+                        <span class="metric-label">Initial Investment</span>
+                        <span class="metric-value">$185,000</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Year 1 Operating Costs</span>
+                        <span class="metric-value">$103,200</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">2-Year Cumulative Cash Flow</span>
+                        <span class="metric-value">-$394,504</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">ROI</span>
+                        <span class="metric-value">22%</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Payback Period</span>
+                        <span class="metric-value">7.9 years</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Carved Rock Fitness IT Investment Analysis | Financial Modeling for Sustainable Decisions</p>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click effects to investment cards
+            const investmentCards = document.querySelectorAll('.investment-card');
+            investmentCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+
+            // Add hover effects for better interactivity
+            const comparisonCards = document.querySelectorAll('.comparison-card');
+            comparisonCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = '0 15px 35px rgba(0,0,0,0.15)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 8px 25px rgba(0,0,0,0.1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
